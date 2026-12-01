@@ -168,7 +168,7 @@ NEW_UNAME=$(grep -a -o -m1 'Linux version [0-9][^ ]*' "$IMG" | head -1 | cut -d'
 [ "$NEW_UNAME" = "$STOCK_UNAME" ] || die "Image reports '$NEW_UNAME', stock is '$STOCK_UNAME'"
 DIS=$(llvm-objdump -d --no-show-raw-insn \
 	--disassemble-symbols=__arm64_sys_reboot,__arm64_sys_faccessat,__arm64_sys_newfstatat,__arm64_sys_newfstat,__arm64_sys_fstat64,__arm64_sys_fstatat64,__do_execve_file,do_execveat_common \
-	out/vmlinux)
+	out/vmlinux 2>/dev/null) # a checked function may be inlined away; only the hook calls matter
 for hook in ksu_handle_sys_reboot ksu_handle_faccessat ksu_handle_stat ksu_handle_newfstat_ret \
 	ksu_handle_fstat64_ret ksu_handle_execveat ksu_handle_post_execveat; do
 	grep -q "<$hook>" <<<"$DIS" || die "no call to $hook found in the hooked syscalls"

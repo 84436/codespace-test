@@ -4,14 +4,14 @@ Stock LineageOS kernel for POCO F4 / Redmi K40S (`munch`), unchanged except for 
 
 ## Latest build
 
-`builds/lineage-23.2-20261123-bakasu-v4.2.0-rc3-57b2db60/BUILD-INFO.txt`: sources, versions and sha256 of the
-`Image` and `boot-bakasu-23.2-20261123-munch.img` built on 2026-11-24 (the images are not stored here).
+`builds/lineage-23.2-20261130-bakasu-v4.2.0-rc3-44011d7b/BUILD-INFO.txt`: sources, versions and sha256 of the
+`Image` and `boot-lineage-23.2-20261130-munch-bakasu-v4.2.0-rc3-44011d7b.img` built on 2026-12-01 (the images are not stored here).
 
 ```sh
-fastboot flash boot boot-bakasu-23.2-20261123-munch.img
+fastboot flash boot boot-lineage-23.2-20261130-munch-bakasu-v4.2.0-rc3-44011d7b.img
 ```
 Undo: flash the stock `boot.img` from the URL in `BUILD-INFO.txt`. Recovery lives in `vendor_boot` and is not touched.
-Manager: BakaSU v4.2.0-rc3 release or the nightly CI build (https://nightly.link/Baka-SU/BakaSU/workflows/build-manager/main).
+Manager: BakaSU nightly CI build matching commit 44011d7b, or the v4.2.0-rc3 release or the nightly CI build (https://nightly.link/Baka-SU/BakaSU/workflows/build-manager/main).
 
 ## Rebuild after a LineageOS update
 
@@ -25,7 +25,7 @@ Needs Linux x86_64, about 15 GB free, 16 GB RAM, and `git make curl python3 flex
 (Ubuntu: `apt install git make curl python3 flex bison bc cpio libssl-dev libelf-dev`).
 It took about 10 minutes on 4 cores, plus a 1.2 GB toolchain download the first time.
 
-`build.sh` has not been run yet. It automates the steps that were done by hand for the 20261123 build:
+`build.sh` produced the 20261130 build. It automates the steps that were done by hand for the 20261123 build:
 1. Reads the build from download.lineageos.org, downloads its `boot.img` and `build-manifest.xml`, checks sha256.
 2. Takes the kernel commit, the AOSP clang revision and the mkbootimg revision from the manifest.
 3. Reads the version string and clang version from the stock kernel, downloads that exact AOSP clang.
