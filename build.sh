@@ -87,7 +87,7 @@ fi
 rm -rf "$STOCK/unpacked"
 python3 "$MKB/unpack_bootimg.py" --boot_img "$STOCK/boot.img" --out "$STOCK/unpacked" >/dev/null
 STOCK_UNAME=$(grep -a -o -m1 'Linux version [0-9][^ ]*' "$STOCK/unpacked/kernel" | head -1 | cut -d' ' -f3)
-CLANG_ID=$(grep -a -o -m1 'based on r[0-9a-z]*' "$STOCK/unpacked/kernel" | head -1 | cut -d' ' -f3)
+CLANG_ID=$(grep -a -o 'based on r[0-9][0-9a-z]*' "$STOCK/unpacked/kernel" | head -1 | cut -d' ' -f3)
 [ -n "$STOCK_UNAME" ] && [ -n "$CLANG_ID" ] || die "could not read the stock kernel version string"
 echo "stock kernel: $STOCK_UNAME (clang-$CLANG_ID)"
 
